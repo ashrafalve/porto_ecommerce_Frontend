@@ -1,5 +1,6 @@
 import { useKeenSlider } from 'keen-slider/react'
 import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
 
 const slides = [
   {
@@ -21,15 +22,31 @@ const slides = [
 ]
 
 export default function HomeSlider() {
-  const [ref] = useKeenSlider<HTMLDivElement>({
+  const [currentSlide, setCurrentSlide] = useState(0)
+  
+  const [sliderRef, instanceRef] = useKeenSlider<HTMLDivElement>({
     loop: true,
     slides: { perView: 1, spacing: 0 },
+    slideChanged(slider) {
+      setCurrentSlide(slider.track.details.rel)
+    },
   })
+
+  // Auto-slide functionality
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (instanceRef.current) {
+        instanceRef.current.next()
+      }
+    }, 4000) // Change slide every 4 seconds
+
+    return () => clearInterval(interval)
+  }, [instanceRef])
 
   return (
     <div className="heroSection">
       <div className="container">
-        <div ref={ref} className="keen-slider hero">
+        <div ref={sliderRef} className="keen-slider hero">
           {slides.map((s) => (
             <div className="keen-slider__slide" key={s.id}>
               <div className="heroSlide">
@@ -52,6 +69,34 @@ export default function HomeSlider() {
             </div>
           ))}
         </div>
+        
+        {/* Slider indicators */}
+        <div className="sliderIndicators">
+          {slides.map((_, idx) => (
+            <button
+              key={idx}
+              className={`sliderDot ${currentSlide === idx ? 'active' : ''}`}
+              onClick={() => instanceRef.current?.moveToIdx(idx)}
+              aria-label={`Go to slide ${idx + 1}`}
+            />
+          ))}
+        </div>
+        
+        {/* Navigation arrows */}
+        <button
+          className="sliderArrow sliderArrowPrev"
+          onClick={() => instanceRef.current?.prev()}
+          aria-label="Previous slide"
+        >
+          ‹
+        </button>
+        <button
+          className="sliderArrow sliderArrowNext"
+          onClick={() => instanceRef.current?.next()}
+          aria-label="Next slide"
+        >
+          ›
+        </button>
       </div>
     </div>
   )

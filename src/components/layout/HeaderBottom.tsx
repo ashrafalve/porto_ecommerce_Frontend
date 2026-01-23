@@ -50,8 +50,18 @@ export default function HeaderBottom() {
           </button>
 
           <ul className="nav" aria-label="Main navigation">
+            {mobileOpen && (
+              <div className="mobileCloseBtn" onClick={closeMenu}>
+                ✕
+              </div>
+            )}
             <li className="navItem">
-              <Link className="navLink" to="/" aria-current={activePath === '/' ? 'page' : undefined}>
+              <Link 
+                className="navLink" 
+                to="/" 
+                aria-current={activePath === '/' ? 'page' : undefined}
+                onClick={mobileOpen ? closeMenu : undefined}
+              >
                 Home
               </Link>
             </li>
@@ -66,16 +76,16 @@ export default function HeaderBottom() {
                     <div className="megaTitle">Electronics</div>
                     <ul className="megaList">
                       <li>
-                        <Link to="/shop?cat=Headphones">Headphones</Link>
+                        <Link to="/shop?cat=Headphones" onClick={mobileOpen ? closeMenu : undefined}>Headphones</Link>
                       </li>
                       <li>
-                        <Link to="/shop?cat=Cameras">Cameras</Link>
+                        <Link to="/shop?cat=Cameras" onClick={mobileOpen ? closeMenu : undefined}>Cameras</Link>
                       </li>
                       <li>
-                        <Link to="/shop?cat=Drones">Drones</Link>
+                        <Link to="/shop?cat=Drones" onClick={mobileOpen ? closeMenu : undefined}>Drones</Link>
                       </li>
                       <li>
-                        <Link to="/shop?cat=Audio">Speakers</Link>
+                        <Link to="/shop?cat=Audio" onClick={mobileOpen ? closeMenu : undefined}>Speakers</Link>
                       </li>
                     </ul>
                   </div>
@@ -83,16 +93,16 @@ export default function HeaderBottom() {
                     <div className="megaTitle">Computers</div>
                     <ul className="megaList">
                       <li>
-                        <Link to="/shop?cat=Keyboards">Keyboards</Link>
+                        <Link to="/shop?cat=Keyboards" onClick={mobileOpen ? closeMenu : undefined}>Keyboards</Link>
                       </li>
                       <li>
-                        <Link to="/shop?cat=Mice">Mice</Link>
+                        <Link to="/shop?cat=Mice" onClick={mobileOpen ? closeMenu : undefined}>Mice</Link>
                       </li>
                       <li>
-                        <Link to="/shop?cat=Monitors">Monitors</Link>
+                        <Link to="/shop?cat=Monitors" onClick={mobileOpen ? closeMenu : undefined}>Monitors</Link>
                       </li>
                       <li>
-                        <Link to="/shop?cat=Laptops">Laptops</Link>
+                        <Link to="/shop?cat=Laptops" onClick={mobileOpen ? closeMenu : undefined}>Laptops</Link>
                       </li>
                     </ul>
                   </div>
@@ -100,16 +110,16 @@ export default function HeaderBottom() {
                     <div className="megaTitle">Accessories</div>
                     <ul className="megaList">
                       <li>
-                        <Link to="/shop?cat=Watches">Watches</Link>
+                        <Link to="/shop?cat=Watches" onClick={mobileOpen ? closeMenu : undefined}>Watches</Link>
                       </li>
                       <li>
-                        <Link to="/shop?cat=Earbuds">Earbuds</Link>
+                        <Link to="/shop?cat=Earbuds" onClick={mobileOpen ? closeMenu : undefined}>Earbuds</Link>
                       </li>
                       <li>
-                        <Link to="/shop?cat=Chargers">Chargers</Link>
+                        <Link to="/shop?cat=Chargers" onClick={mobileOpen ? closeMenu : undefined}>Chargers</Link>
                       </li>
                       <li>
-                        <Link to="/shop?cat=Cases">Cases</Link>
+                        <Link to="/shop?cat=Cases" onClick={mobileOpen ? closeMenu : undefined}>Cases</Link>
                       </li>
                     </ul>
                   </div>
@@ -127,13 +137,13 @@ export default function HeaderBottom() {
                     <div className="megaTitle">Layouts</div>
                     <ul className="megaList">
                       <li>
-                        <Link to="/shop">Grid</Link>
+                        <Link to="/shop" onClick={mobileOpen ? closeMenu : undefined}>Grid</Link>
                       </li>
                       <li>
-                        <Link to="/shop">List</Link>
+                        <Link to="/shop" onClick={mobileOpen ? closeMenu : undefined}>List</Link>
                       </li>
                       <li>
-                        <Link to="/product/1">Product Details</Link>
+                        <Link to="/product/1" onClick={mobileOpen ? closeMenu : undefined}>Product Details</Link>
                       </li>
                     </ul>
                   </div>
@@ -141,13 +151,13 @@ export default function HeaderBottom() {
                     <div className="megaTitle">Shop</div>
                     <ul className="megaList">
                       <li>
-                        <Link to="/cart">Cart</Link>
+                        <Link to="/cart" onClick={mobileOpen ? closeMenu : undefined}>Cart</Link>
                       </li>
                       <li>
-                        <Link to="/checkout">Checkout</Link>
+                        <Link to="/checkout" onClick={mobileOpen ? closeMenu : undefined}>Checkout</Link>
                       </li>
                       <li>
-                        <Link to="/wishlist">Wishlist</Link>
+                        <Link to="/wishlist" onClick={mobileOpen ? closeMenu : undefined}>Wishlist</Link>
                       </li>
                     </ul>
                   </div>
@@ -155,15 +165,15 @@ export default function HeaderBottom() {
                     <div className="megaTitle">Special</div>
                     <ul className="megaList">
                       <li>
-                        <Link className="specialLink" to="/shop">
+                        <Link className="specialLink" to="/shop" onClick={mobileOpen ? closeMenu : undefined}>
                           Flash Deals
                         </Link>
                       </li>
                       <li>
-                        <Link to="/shop">New Arrivals</Link>
+                        <Link to="/shop" onClick={mobileOpen ? closeMenu : undefined}>New Arrivals</Link>
                       </li>
                       <li>
-                        <Link to="/shop">Best Sellers</Link>
+                        <Link to="/shop" onClick={mobileOpen ? closeMenu : undefined}>Best Sellers</Link>
                       </li>
                     </ul>
                   </div>
@@ -181,13 +191,13 @@ export default function HeaderBottom() {
                     <div className="megaTitle">Pages</div>
                     <ul className="megaList">
                       <li>
-                        <Link to="/about">About</Link>
+                        <Link to="/about" onClick={mobileOpen ? closeMenu : undefined}>About</Link>
                       </li>
                       <li>
-                        <Link to="/contact">Contact</Link>
+                        <Link to="/contact" onClick={mobileOpen ? closeMenu : undefined}>Contact</Link>
                       </li>
                       <li>
-                        <Link to="/login">Login</Link>
+                        <Link to="/login" onClick={mobileOpen ? closeMenu : undefined}>Login</Link>
                       </li>
                     </ul>
                   </div>
@@ -195,13 +205,13 @@ export default function HeaderBottom() {
                     <div className="megaTitle">Account</div>
                     <ul className="megaList">
                       <li>
-                        <Link to="/wishlist">Wishlist</Link>
+                        <Link to="/wishlist" onClick={mobileOpen ? closeMenu : undefined}>Wishlist</Link>
                       </li>
                       <li>
-                        <Link to="/cart">Cart</Link>
+                        <Link to="/cart" onClick={mobileOpen ? closeMenu : undefined}>Cart</Link>
                       </li>
                       <li>
-                        <Link to="/checkout">Checkout</Link>
+                        <Link to="/checkout" onClick={mobileOpen ? closeMenu : undefined}>Checkout</Link>
                       </li>
                     </ul>
                   </div>
@@ -209,13 +219,13 @@ export default function HeaderBottom() {
                     <div className="megaTitle">More</div>
                     <ul className="megaList">
                       <li>
-                        <Link to="/shop">Shop</Link>
+                        <Link to="/shop" onClick={mobileOpen ? closeMenu : undefined}>Shop</Link>
                       </li>
                       <li>
-                        <Link to="/blog">Blog</Link>
+                        <Link to="/blog" onClick={mobileOpen ? closeMenu : undefined}>Blog</Link>
                       </li>
                       <li>
-                        <Link to="/">Home</Link>
+                        <Link to="/" onClick={mobileOpen ? closeMenu : undefined}>Home</Link>
                       </li>
                     </ul>
                   </div>
@@ -224,21 +234,33 @@ export default function HeaderBottom() {
             </li>
 
             <li className="navItem">
-              <Link className="navLink" to="/blog">
+              <Link className="navLink" to="/blog" onClick={mobileOpen ? closeMenu : undefined}>
                 Blog
               </Link>
             </li>
 
             <li className="navItem">
-              <Link className="navLink" to="/shop">
+              <Link className="navLink" to="/shop" onClick={mobileOpen ? closeMenu : undefined}>
                 Shop
               </Link>
             </li>
           </ul>
 
-          <Link className="navLink specialLink" to="/shop">
-            Special Offer!
-          </Link>
+          {mobileOpen && (
+            <Link className="navLink specialLink" to="/shop" onClick={closeMenu} style={{
+              padding: '14px 24px',
+              borderTop: '2px solid var(--primary)',
+              marginTop: 'auto',
+              background: 'linear-gradient(90deg, rgba(122, 169, 60, 0.1) 0%, rgba(122, 169, 60, 0.05) 100%)'
+            }}>
+              🎉 Special Offer!
+            </Link>
+          )}
+          {!mobileOpen && (
+            <Link className="navLink specialLink" to="/shop">
+              Special Offer!
+            </Link>
+          )}
         </div>
       </div>
     </div>
