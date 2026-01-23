@@ -1814,7 +1814,6 @@ body {
       padding-left: 20px;
     }
   }
-}
 
   /* Mobile menu header */
   .headerBottom.mobileOpen .nav::before {
@@ -1891,4 +1890,4 @@ body {
       opacity: 1;
     }
   }
-}
+
