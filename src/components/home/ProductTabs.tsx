@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import { useKeenSlider } from 'keen-slider/react'
 import ProductCard from '../common/ProductCard'
 import QuickViewModal from '../common/QuickViewModal'
 import { featuredProductIds, latestProductIds, products } from '../../data/products'
@@ -21,16 +20,7 @@ export default function ProductTabs() {
   const featured = useProductsByIds(featuredProductIds)
   const latest = useProductsByIds(latestProductIds)
 
-  const list = tab === 'featured' ? featured : latest
-
-  const [ref] = useKeenSlider<HTMLDivElement>({
-    slides: { perView: 4, spacing: 14 },
-    breakpoints: {
-      '(max-width: 1199px)': { slides: { perView: 3, spacing: 14 } },
-      '(max-width: 991px)': { slides: { perView: 2, spacing: 12 } },
-      '(max-width: 575px)': { slides: { perView: 1, spacing: 10 } },
-    },
-  })
+  const list = (tab === 'featured' ? featured : latest).slice(0, 4)
 
   return (
     <div className="section">
@@ -52,11 +42,9 @@ export default function ProductTabs() {
           </button>
         </div>
 
-        <div ref={ref} className="keen-slider">
+        <div className="productGrid">
           {list.map((p) => (
-            <div className="keen-slider__slide" key={`${tab}-${p.id}`}>
-              <ProductCard product={p} onQuickView={setQuickViewProduct} />
-            </div>
+            <ProductCard key={`${tab}-${p.id}`} product={p} onQuickView={setQuickViewProduct} />
           ))}
         </div>
 

@@ -1,6 +1,6 @@
 :root {
   --container: 1200px;
-  --primary: #f26b2c;
+  --primary: #7AA93C;
   --dark: #1b1d1f;
   --dark-2: #222529;
   --text: #333;
@@ -52,6 +52,9 @@ img {
 .header {
   background: var(--dark);
   color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .topNotice {
@@ -101,7 +104,7 @@ img {
 
 .headerTop select {
   background: transparent;
-  color: #fff;
+  color: #8d8a8a;
   border: 1px solid rgba(255, 255, 255, 0.2);
   height: 26px;
   padding: 0 8px;
@@ -110,9 +113,6 @@ img {
 
 .headerMiddle {
   background: var(--dark-2);
-  position: sticky;
-  top: 0;
-  z-index: 50;
 }
 
 .headerMiddleInner {
@@ -164,10 +164,11 @@ img {
 .headerBottom {
   background: #fff;
   color: var(--text);
-  position: sticky;
-  top: 72px;
-  z-index: 40;
   border-bottom: 1px solid var(--border);
+}
+
+.headerBottom .navLink {
+  color: #333;
 }
 
 .headerBottomInner {
@@ -198,6 +199,7 @@ img {
   font-size: 13px;
   font-weight: 600;
   text-transform: uppercase;
+  color: var(--text);
 }
 
 button.navLink {
@@ -208,7 +210,8 @@ button.navLink {
 }
 
 .navLink:hover {
-  color: var(--primary);
+  color: #666;
+  background: rgba(102, 102, 102, 0.08);
 }
 
 .megaMenu {
@@ -281,7 +284,7 @@ button.navLink {
   height: 40px;
   border: 0;
   background: transparent;
-  color: #fff;
+  color: #7c7c7c;
   padding: 0 12px;
   font-size: 13px;
 }
@@ -418,9 +421,7 @@ button.navLink {
   border-color: var(--primary);
 }
 
-.main {
-  background: #fff;
-}
+
 
 .heroSection {
   background: var(--bg);
@@ -923,7 +924,7 @@ button.navLink {
 }
 
 .btnPrimary:hover {
-  background: #e55a23;
+  background: #66863b;
   color: #fff;
 }
 
@@ -938,8 +939,8 @@ button.navLink {
 }
 
 .navLink:hover {
-  color: var(--primary);
-  background: rgba(242, 107, 44, 0.08);
+  color: #666;
+  background: rgba(102, 102, 102, 0.08);
 }
 
 .blogGrid {
@@ -1078,6 +1079,75 @@ button.navLink {
   display: block;
 }
 
+/* Enhanced product page image styles */
+.productPage .productMedia img {
+  height: 500px;
+  width: 100%;
+  object-fit: contain;
+  background: #f8f8f8;
+}
+
+/* Wider product page layout */
+.productPage .modalGrid {
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+}
+
+.productPage .productMedia:hover {
+  transform: scale(1.02);
+  transition: transform 0.2s ease;
+}
+
+.productPage .bannerOverlay {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.productPage .productMedia:hover .bannerOverlay {
+  opacity: 1;
+}
+
+/* Responsive product page images */
+@media (max-width: 768px) {
+  .productPage .productMedia img {
+    height: 400px;
+  }
+  
+  .productPage .productMedia {
+    margin-bottom: 8px;
+  }
+  
+  .productPage .bannerOverlay {
+    bottom: 10px;
+    right: 10px;
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .productPage .productMedia img {
+    height: 300px;
+  }
+  
+  .productPage .modalGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .productPage .modalGrid .btn {
+    width: 100%;
+    margin-bottom: 8px;
+    justify-content: center;
+  }
+  
+  .productPage .modalGrid .btnPrimary {
+    width: 100%;
+    margin-bottom: 8px;
+    justify-content: center;
+  }
+}
+
 .productBadges {
   position: absolute;
   left: 10px;
@@ -1152,6 +1222,26 @@ button.navLink {
   border-top: 1px solid var(--border);
 }
 
+/* Keen Slider Product Card Styles */
+.keen-slider {
+  overflow: hidden;
+  display: flex;
+}
+
+.keen-slider__slide {
+  overflow: hidden;
+  width: auto;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.keen-slider .productCard {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin: 0;
+}
+
 .actionRow {
   display: flex;
   gap: 8px;
@@ -1210,6 +1300,20 @@ button.navLink {
   margin-top: 30px;
 }
 
+/* Ensure footer is always at bottom for pages with minimal content */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  background: #fff;
+  position: relative;
+  z-index: 1;
+}
+
 .footer h4 {
   margin: 0 0 10px;
   color: #fff;
@@ -1255,9 +1359,7 @@ button.navLink {
     grid-template-columns: 120px 1fr 44px;
   }
 
-  .headerBottom {
-    top: 70px;
-  }
+
 
   .mobileToggle {
     display: inline-flex;
@@ -1272,10 +1374,27 @@ button.navLink {
     font-weight: 800;
     text-transform: uppercase;
     font-size: 12px;
+    position: relative;
+    z-index: 101;
   }
 
   .nav {
     display: none;
+  }
+
+  .nav:not(.mobileOpen .nav) {
+    transform: translateX(-100%);
+  }
+
+  .headerBottom.mobileOpen::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 99;
   }
 
   .headerBottomInner {
@@ -1284,18 +1403,27 @@ button.navLink {
 
   .headerBottom.mobileOpen .nav {
     display: grid;
-    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    background: #fff;
+    z-index: 100;
     gap: 0;
-    border-top: 1px solid var(--border);
-    margin-top: 12px;
-    padding-top: 8px;
+    border-right: 1px solid var(--border);
+    padding: 20px 0;
+    transform: translateX(0);
+    transition: transform 0.3s ease;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
   }
 
   .headerBottom.mobileOpen .navLink {
-    padding: 12px 0;
+    padding: 16px 20px;
     border-bottom: 1px solid var(--border);
     width: 100%;
     justify-content: space-between;
+    color: var(--text);
   }
 
   .navItem:hover .megaMenu {
@@ -1404,7 +1532,7 @@ button.navLink {
   }
 
   .productGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .priceGrid {

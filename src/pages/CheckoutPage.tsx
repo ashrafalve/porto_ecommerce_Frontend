@@ -1,7 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import PageHeader from '../components/common/PageHeader'
-import { useCart } from '../context/CartContext'
+import { useCart } from '../hooks/useCart'
 
 export default function CheckoutPage() {
   const { items, subtotal, clearCart } = useCart()

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import PageHeader from '../components/common/PageHeader'
 import ProductCard from '../components/common/ProductCard'
@@ -27,6 +27,11 @@ export default function ShopPage() {
   const [maxPrice, setMaxPrice] = useState<number>(400)
 
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null)
+
+  // Sync selectedCategory with URL parameter
+  useEffect(() => {
+    setSelectedCategory(catParam)
+  }, [catParam])
 
   const categories = useMemo(() => uniqueCategories(), [])
 

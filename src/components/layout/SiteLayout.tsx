@@ -12,9 +12,8 @@ export default function SiteLayout() {
         <HeaderTopNotice />
         <HeaderTop />
         <HeaderMiddle />
+        <HeaderBottom />
       </header>
-
-      <HeaderBottom />
 
       <main className="main">
         <Outlet />

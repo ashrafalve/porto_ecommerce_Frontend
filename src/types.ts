@@ -15,6 +15,10 @@ export interface CartItem {
   qty: number
 }
 
+export interface WishlistItem {
+  product: Product
+}
+
 export interface Banner {
   id: string
   title: string

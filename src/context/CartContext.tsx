@@ -1,6 +1,5 @@
 import {
   createContext,
-  useContext,
   useMemo,
   useState,
   type PropsWithChildren,
@@ -18,6 +17,8 @@ interface CartContextValue {
 }
 
 const CartContext = createContext<CartContextValue | null>(null)
+
+export { CartContext }
 
 export function CartProvider({ children }: PropsWithChildren) {
   const [items, setItems] = useState<CartItem[]>([])
@@ -56,8 +57,4 @@ export function CartProvider({ children }: PropsWithChildren) {
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }
 
-export function useCart() {
-  const ctx = useContext(CartContext)
-  if (!ctx) throw new Error('useCart must be used within CartProvider')
-  return ctx
-}
+

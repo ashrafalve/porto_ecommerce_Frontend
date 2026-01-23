@@ -8,7 +8,7 @@ export default function Footer() {
           <div>
             <h4>Porto eCommerce</h4>
             <small>
-              A pixel-close React + Vite clone layout inspired by Porto Demo 14.
+              A pixel-close React + Vite website Porto Demo Ecommerce.
             </small>
           </div>
 
@@ -41,7 +41,7 @@ export default function Footer() {
         </div>
 
         <div style={{ marginTop: 22 }}>
-          <small>© {new Date().getFullYear()} Porto Clone. All rights reserved.</small>
+          <small>© {new Date().getFullYear()} Porto Demo Ecommerce. All rights reserved.</small>
         </div>
       </div>
     </footer>

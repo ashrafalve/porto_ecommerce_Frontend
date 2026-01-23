@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { useCart } from '../context/CartContext'
+import { useCart } from '../hooks/useCart'
 
 export default function CartPage() {
   const { items, subtotal, removeItem, clearCart } = useCart()

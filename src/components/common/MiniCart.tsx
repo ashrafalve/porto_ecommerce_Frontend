@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useCart } from '../../context/CartContext'
+import { useCart } from '../../hooks/useCart'
 
 export default function MiniCart() {
   const { items, totalQty, subtotal, removeItem, clearCart } = useCart()
@@ -31,7 +31,11 @@ export default function MiniCart() {
         aria-label="Cart"
         onClick={() => setOpen((v) => !v)}
       >
-        🛒
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
         <span className="badge">{totalQty}</span>
       </button>
 
@@ -58,7 +62,10 @@ export default function MiniCart() {
                     aria-label="Remove"
                     onClick={() => removeItem(item.product.id)}
                   >
-                    ×
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
                   </button>
                 </div>
               ))}

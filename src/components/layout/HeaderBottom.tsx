@@ -21,12 +21,32 @@ export default function HeaderBottom() {
 
   const navClass = `headerBottom ${mobileOpen ? 'mobileOpen' : ''}`
 
+  const closeMenu = () => {
+    setMobileOpen(false)
+    setExpanded(null)
+  }
+
   return (
     <div className={navClass}>
+      {mobileOpen && (
+        <div 
+          className="mobileBackdrop" 
+          onClick={closeMenu}
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            background: 'rgba(0, 0, 0, 0.5)',
+            zIndex: 99
+          }}
+        />
+      )}
       <div className="container">
         <div className="headerBottomInner">
           <button type="button" className="mobileToggle" onClick={onToggleMobile}>
-            Menu
+            {mobileOpen ? '✕' : 'Menu'}
           </button>
 
           <ul className="nav" aria-label="Main navigation">
@@ -46,16 +66,16 @@ export default function HeaderBottom() {
                     <div className="megaTitle">Electronics</div>
                     <ul className="megaList">
                       <li>
-                        <Link to="/shop">Headphones</Link>
+                        <Link to="/shop?cat=Headphones">Headphones</Link>
                       </li>
                       <li>
-                        <Link to="/shop">Cameras</Link>
+                        <Link to="/shop?cat=Cameras">Cameras</Link>
                       </li>
                       <li>
-                        <Link to="/shop">Drones</Link>
+                        <Link to="/shop?cat=Drones">Drones</Link>
                       </li>
                       <li>
-                        <Link to="/shop">Speakers</Link>
+                        <Link to="/shop?cat=Audio">Speakers</Link>
                       </li>
                     </ul>
                   </div>
@@ -63,16 +83,16 @@ export default function HeaderBottom() {
                     <div className="megaTitle">Computers</div>
                     <ul className="megaList">
                       <li>
-                        <Link to="/shop">Keyboards</Link>
+                        <Link to="/shop?cat=Keyboards">Keyboards</Link>
                       </li>
                       <li>
-                        <Link to="/shop">Mice</Link>
+                        <Link to="/shop?cat=Mice">Mice</Link>
                       </li>
                       <li>
-                        <Link to="/shop">Monitors</Link>
+                        <Link to="/shop?cat=Monitors">Monitors</Link>
                       </li>
                       <li>
-                        <Link to="/shop">Laptops</Link>
+                        <Link to="/shop?cat=Laptops">Laptops</Link>
                       </li>
                     </ul>
                   </div>
@@ -80,16 +100,16 @@ export default function HeaderBottom() {
                     <div className="megaTitle">Accessories</div>
                     <ul className="megaList">
                       <li>
-                        <Link to="/shop">Watches</Link>
+                        <Link to="/shop?cat=Watches">Watches</Link>
                       </li>
                       <li>
-                        <Link to="/shop">Earbuds</Link>
+                        <Link to="/shop?cat=Earbuds">Earbuds</Link>
                       </li>
                       <li>
-                        <Link to="/shop">Chargers</Link>
+                        <Link to="/shop?cat=Chargers">Chargers</Link>
                       </li>
                       <li>
-                        <Link to="/shop">Cases</Link>
+                        <Link to="/shop?cat=Cases">Cases</Link>
                       </li>
                     </ul>
                   </div>
